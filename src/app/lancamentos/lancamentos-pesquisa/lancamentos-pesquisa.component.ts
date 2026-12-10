@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
+import { LazyLoadEvent } from 'primeng/api';
+
 import { LancamentoFiltro, LancamentoService } from './../lancamento.service';
 
 @Component({
@@ -9,25 +11,30 @@ import { LancamentoFiltro, LancamentoService } from './../lancamento.service';
 })
 export class LancamentosPesquisaComponent implements OnInit {
 
-  descricao?: string;
-  dataVencimentoInicio?: Date;
-  dataVencimentoFim?: Date;
+  filtro = new LancamentoFiltro();
+
+  totalRegistros: number = 0
+
   lancamentos: any[] = [];
 
   constructor(private lancamentoService: LancamentoService) { }
 
-  ngOnInit(): void {
-    this.pesquisar();
+  ngOnInit() {
   }
 
-  pesquisar(): void {
-    const filtro: LancamentoFiltro = {
-      descricao: this.descricao,
-      dataVencimentoInicio: this.dataVencimentoInicio,
-      dataVencimentoFim: this.dataVencimentoFim
-    }
+  pesquisar(pagina: number = 0): void {
+    this.filtro.pagina = pagina;
 
-    this.lancamentoService.pesquisar(filtro)
-      .then(lancamentos => this.lancamentos = lancamentos);
+    this.lancamentoService.pesquisar(this.filtro)
+      .then((resultado: any) => {
+        this.lancamentos = resultado.lancamentos;
+        this.totalRegistros = resultado.total;
+      });
   }
+
+  aoMudarPagina(event: LazyLoadEvent) {
+    const pagina = event!.first! / event!.rows!;
+    this.pesquisar(pagina);
+  }
+
 }
