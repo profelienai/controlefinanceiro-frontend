@@ -12,7 +12,6 @@ import { LancamentoFiltro, LancamentoService } from './../lancamento.service';
 })
 export class LancamentosPesquisaComponent implements OnInit {
 
-
   filtro = new LancamentoFiltro();
 
   totalRegistros: number = 0
