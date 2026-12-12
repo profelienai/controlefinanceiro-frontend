@@ -55,4 +55,12 @@ export class LancamentoService {
       });
   }
 
+  excluir(codigo: number): Promise<void> {
+    const headers = new HttpHeaders()
+      .append('Authorization', 'Basic YWRtaW5AZXhhbXBsZS5jb206YWRtaW4=');
+
+    return this.http.delete<void>(`${this.lancamentosUrl}/${codigo}`, { headers })
+      .toPromise();
+  }
+
 }
