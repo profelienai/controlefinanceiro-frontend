@@ -1,3 +1,4 @@
+
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
@@ -44,11 +45,18 @@ export class PessoaService {
 
   listarTodas(): Promise<any> {
     const headers = new HttpHeaders()
-      .append('Authorization', 'Basic YWRtaW5AYWxnYW1vbmV5LmNvbTphZG1pbg==');
+      .append('Authorization', 'Basic YWRtaW5AZXhhbXBsZS5jb206YWRtaW4=');
 
     return this.http.get(this.pessoasUrl, { headers })
       .toPromise()
       .then((response: any) => response['content']);
+  }
+
+  excluir(codigo: number): Promise<void> {
+    const headers = new HttpHeaders()
+      .append('Authorization', 'Basic YWRtaW5AZXhhbXBsZS5jb206YWRtaW4=');
+
+    return this.http.delete<void>(`${this.pessoasUrl}/${codigo}`, { headers }).toPromise();
   }
 
 }
