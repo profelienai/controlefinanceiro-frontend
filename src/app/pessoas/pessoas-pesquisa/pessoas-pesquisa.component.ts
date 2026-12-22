@@ -58,4 +58,18 @@ export class PessoasPesquisaComponent {
       .catch((error) => this.errorHandler.handle(error))
 
   }
+
+  alternarStatus(pessoa: any): void {
+    const novoStatus = !pessoa.ativo;
+
+    this.pessoaService.alterarStatus(pessoa.codigo, novoStatus)
+      .then(() => {
+        pessoa.ativo = novoStatus;
+        const mensagem = novoStatus
+          ? 'Pessoa ativada com sucesso!'
+          : 'Pessoa inativada com sucesso!';
+        this.messageService.add({ severity: 'success', detail: mensagem });
+      })
+      .catch(erro => this.errorHandler.handle(erro));
+  }
 }
