@@ -3,6 +3,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ConfirmationService, LazyLoadEvent, MessageService } from 'primeng/api';
 import { Table } from 'primeng/table';
 import { ErrorHandlerService } from 'src/app/core/error-handler.service';
+import { Lancamento } from 'src/app/core/model';
 
 import { LancamentoFiltro, LancamentoService } from './../lancamento.service';
 
@@ -18,7 +19,7 @@ export class LancamentosPesquisaComponent implements OnInit {
 
   totalRegistros: number = 0
 
-  lancamentos: any[] = [];
+  lancamentos: Lancamento[] = [];
   @ViewChild('tabela') grid!: Table;
 
   constructor(
@@ -35,9 +36,9 @@ export class LancamentosPesquisaComponent implements OnInit {
     this.filtro.pagina = pagina;
 
     this.lancamentoService.pesquisar(this.filtro)
-      .then((resultado: any) => {
-        this.lancamentos = resultado.lancamentos;
-        this.totalRegistros = resultado.total;
+      .then((pagina) => {
+        this.lancamentos = pagina.content;
+        this.totalRegistros = pagina.totalElements;
       })
       .catch(erro => this.errorHandler.handle(erro));
   }

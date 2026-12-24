@@ -1,6 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { ConfirmationService, LazyLoadEvent, MessageService } from 'primeng/api';
 import { ErrorHandlerService } from 'src/app/core/error-handler.service';
+import { Pessoa } from 'src/app/core/model';
 import { PessoaFiltro, PessoaService } from '../pessoa.service';
 
 @Component({
@@ -11,7 +12,7 @@ import { PessoaFiltro, PessoaService } from '../pessoa.service';
 export class PessoasPesquisaComponent {
   totalRegistros = 0;
   filtro = new PessoaFiltro()
-  pessoas: any[] = [];
+  pessoas: Pessoa[] = [];
   @ViewChild('tabela') grid!: any;
 
   constructor(
@@ -25,10 +26,11 @@ export class PessoasPesquisaComponent {
     this.filtro.pagina = pagina;
 
     this.pessoaService.pesquisar(this.filtro)
-      .then((dados: any) => {
-        this.pessoas = dados.pessoas;
-        this.totalRegistros = dados.total;
-      });
+      .then((pagina) => {
+        this.pessoas = pagina.content;
+        this.totalRegistros = pagina.totalElements;
+      })
+      .catch(erro => this.errorHandler.handle(erro));
   }
 
   aoMudarPagina(event: LazyLoadEvent) {
