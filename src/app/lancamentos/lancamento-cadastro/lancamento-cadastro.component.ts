@@ -38,10 +38,26 @@ export class LancamentoCadastroComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log(this.route.snapshot.params['codigo']);
+    const codigoLancamento = this.route.snapshot.params['codigo'];
+
+    if (codigoLancamento && codigoLancamento !== 'novo') {
+      this.carregarLancamento(codigoLancamento)
+    }
 
     this.carregarCategorias()
     this.carregarPessoas()
+  }
+
+  get editando() {
+    return Boolean(this.lancamento.codigo)
+  }
+
+  carregarLancamento(codigo: number) {
+    this.lancamentoService.buscarPorCodigo(codigo)
+      .then(lancamento => {
+        this.lancamento = lancamento;
+      },
+        erro => this.errorHandler.handle(erro));
   }
 
   carregarCategorias() {
@@ -71,5 +87,25 @@ export class LancamentoCadastroComponent implements OnInit {
         this.lancamento = new Lancamento();
       })
       .catch(erro => this.errorHandler.handle(erro));
+  }
+
+  atualizarLancamento(form: NgForm) {
+    this.lancamentoService.atualizar(this.lancamento)
+      .then((lancamento: Lancamento) => {
+        this.lancamento = lancamento;
+        this.messageService.add({ severity: 'success', detail: 'Lançamento alterado com sucesso!' });
+      }
+      ).catch(erro => this.errorHandler.handle(erro))
+  }
+
+  adicionarLancamento(form: NgForm) {
+    this.lancamentoService.adicionar(this.lancamento)
+      .then(() => {
+        this.messageService.add({ severity: 'success', detail: 'Lançamento adicionado com sucesso!' });
+
+        form.reset();
+        this.lancamento = new Lancamento();
+      }
+      ).catch(erro => this.errorHandler.handle(erro));
   }
 }
